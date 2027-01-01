@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Alphapliball/rust-cli-cargo-blueprints (edition 9b91491c6a74)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "ci-cd";
 const SKILL_TITLE = "CI/CD";

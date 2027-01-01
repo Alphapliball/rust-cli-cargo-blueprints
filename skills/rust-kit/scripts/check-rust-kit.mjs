@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Alphapliball/rust-cli-cargo-blueprints (edition de226485690a)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "rust-kit";
 const SKILL_TITLE = "Rust Kit";

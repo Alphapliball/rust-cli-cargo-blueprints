@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Alphapliball/rust-cli-cargo-blueprints (edition e82dba37014d)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "cli";
 const SKILL_TITLE = "CLI";

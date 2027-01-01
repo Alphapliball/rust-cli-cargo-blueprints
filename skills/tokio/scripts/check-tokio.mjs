@@ -4,6 +4,7 @@
 // Repository Baseline Suite: Alphapliball/rust-cli-cargo-blueprints (edition 57e3371304bd)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "tokio";
 const SKILL_TITLE = "Tokio";
