@@ -4,7 +4,7 @@ description: "Production developer CLI architecture enforcing strict stdout/stde
 license: MIT
 metadata:
   category: "Developer CLI & Shell"
-  version: "2.4.9"
+  version: "2.4.0"
 ---
 
 # CLI
@@ -19,6 +19,16 @@ Apply this skill when working on tasks involving:
 - Separating structured data on `stdout` from diagnostics, progress bars, and actionable errors on `stderr`
 - Implementing graceful `SIGINT`/`SIGTERM` cancellation, bounded command timeouts, and standardized exit codes
 - Honoring POSIX/CLI conventions (`--help`, `--version`, `NO_COLOR`, non-TTY piping, and stdin streaming)
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-cli.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/cli/scripts/check-cli.mjs --json || node .claude/skills/cli/scripts/check-cli.mjs --json || node .cursor/skills/cli/scripts/check-cli.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/cli/scripts/check-cli.mjs`, `.claude/skills/cli/scripts/check-cli.mjs`, or `.cursor/skills/cli/scripts/check-cli.mjs`.)*
 
 ## Architecture & Implementation Rules
 
