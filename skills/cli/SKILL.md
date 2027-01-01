@@ -11,6 +11,16 @@ metadata:
 
 Production developer CLI architecture enforcing strict stdout/stderr separation, deterministic exit codes, `--json` machine output, `NO_COLOR` compliance, signal cancellation, and composable subcommand ergonomics.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cli.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/cli/scripts/check-cli.mjs --json || node "$HOME/.agents/skills/cli/scripts/check-cli.mjs" --json || node "%USERPROFILE%/.agents/skills/cli/scripts/check-cli.mjs" --json || node .claude/skills/cli/scripts/check-cli.mjs --json || node .cursor/skills/cli/scripts/check-cli.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/cli/scripts/check-cli.mjs`, `.claude/skills/cli/scripts/check-cli.mjs`, `.cursor/skills/cli/scripts/check-cli.mjs` and global `-g` installs at `~/.agents/skills/cli/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Separating structured data on `stdout` from diagnostics, progress bars, and actionable errors on `stderr`
 - Implementing graceful `SIGINT`/`SIGTERM` cancellation, bounded command timeouts, and standardized exit codes
 - Honoring POSIX/CLI conventions (`--help`, `--version`, `NO_COLOR`, non-TTY piping, and stdin streaming)
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-cli.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/cli/scripts/check-cli.mjs --json || node .claude/skills/cli/scripts/check-cli.mjs --json || node .cursor/skills/cli/scripts/check-cli.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/cli/scripts/check-cli.mjs`, `.claude/skills/cli/scripts/check-cli.mjs`, or `.cursor/skills/cli/scripts/check-cli.mjs`.)*
 
 ## Architecture & Implementation Rules
 

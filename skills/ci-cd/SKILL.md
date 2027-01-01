@@ -11,6 +11,16 @@ metadata:
 
 Production CI/CD delivery architecture centered on keyless OIDC cloud federation, immutable digest-pinned artifacts, reproducible builds, SPDX SBOM generation, and cryptographically signed SLSA build provenance.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-ci-cd.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json || node "$HOME/.agents/skills/ci-cd/scripts/check-ci-cd.mjs" --json || node "%USERPROFILE%/.agents/skills/ci-cd/scripts/check-ci-cd.mjs" --json || node .claude/skills/ci-cd/scripts/check-ci-cd.mjs --json || node .cursor/skills/ci-cd/scripts/check-ci-cd.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/ci-cd/scripts/check-ci-cd.mjs`, `.claude/skills/ci-cd/scripts/check-ci-cd.mjs`, `.cursor/skills/ci-cd/scripts/check-ci-cd.mjs` and global `-g` installs at `~/.agents/skills/ci-cd/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Building immutable OCI container images or release tarballs with SPDX SBOMs and SLSA provenance attestations
 - Designing fast, deterministic CI caches that isolate untrusted PR keys from trusted release build caches
 - Enforcing environment-gated promotion workflows with verifiable cryptographic artifact digests
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-ci-cd.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json || node .claude/skills/ci-cd/scripts/check-ci-cd.mjs --json || node .cursor/skills/ci-cd/scripts/check-ci-cd.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/ci-cd/scripts/check-ci-cd.mjs`, `.claude/skills/ci-cd/scripts/check-ci-cd.mjs`, or `.cursor/skills/ci-cd/scripts/check-ci-cd.mjs`.)*
 
 ## Architecture & Implementation Rules
 
