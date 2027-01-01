@@ -16,10 +16,10 @@ Production developer CLI architecture enforcing strict stdout/stderr separation,
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cli.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/cli/scripts/check-cli.mjs --json || node "$HOME/.agents/skills/cli/scripts/check-cli.mjs" --json || node "%USERPROFILE%/.agents/skills/cli/scripts/check-cli.mjs" --json || node .claude/skills/cli/scripts/check-cli.mjs --json || node .cursor/skills/cli/scripts/check-cli.mjs --json
+node .agents/skills/cli/scripts/check-cli.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/cli/scripts/check-cli.mjs`, `.claude/skills/cli/scripts/check-cli.mjs`, `.cursor/skills/cli/scripts/check-cli.mjs` and global `-g` installs at `~/.agents/skills/cli/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/cli/scripts/check-cli.mjs --json` or `node .cursor/skills/cli/scripts/check-cli.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-cli.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
