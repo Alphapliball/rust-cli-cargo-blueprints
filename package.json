@@ -4,10 +4,12 @@
   "private": true,
   "type": "module",
   "license": "MIT",
-  "description": "Production AI coding agent skills and workspace verification rules (rust, cli, tokio, rust-kit, ci-cd).",
+  "description": "Production AI coding agent skills and workspace verification rules (ci-cd, cli, rust, rust-kit, tokio).",
   "scripts": {
-    "check": "node skills/rust/scripts/check-rust.mjs --json",
-    "check:strict": "node skills/rust/scripts/check-rust.mjs --strict",
-    "test": "node skills/rust/scripts/check-rust.mjs --json"
+    "postinstall": "node skills/ci-cd/scripts/check-ci-cd.mjs --json",
+    "prepare": "node skills/ci-cd/scripts/check-ci-cd.mjs --json",
+    "check": "node skills/ci-cd/scripts/check-ci-cd.mjs --json",
+    "check:strict": "node skills/ci-cd/scripts/check-ci-cd.mjs --strict",
+    "test": "node skills/ci-cd/scripts/check-ci-cd.mjs --json"
   }
 }

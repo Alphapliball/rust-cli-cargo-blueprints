@@ -1,25 +1,25 @@
 ---
 name: ci-cd
-description: "Production CI/CD delivery architecture centered on keyless OIDC cloud federation, immutable digest-pinned artifacts, reproducible builds, SPDX SBOM generation, and cryptographically signed SLSA build provenance. Includes bundled read-only workspace baseline inspector (`node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json`)."
+description: "Read-only CI/CD workflow architecture and local static auditing (`actionlint` and schema inspection) covering keyless OIDC claims, immutable digest-pinned artifacts, reproducible builds, SPDX SBOM fields, and SLSA provenance. Includes bundled read-only workspace baseline inspector (`node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json`)."
 license: MIT
 metadata:
   category: "CI/CD Automation"
-  version: "2.4.1"
+  version: "2.4.5"
 ---
 
 # CI/CD
 
-Production CI/CD delivery architecture centered on keyless OIDC cloud federation, immutable digest-pinned artifacts, reproducible builds, SPDX SBOM generation, and cryptographically signed SLSA build provenance.
+Read-only CI/CD workflow architecture and local static auditing (`actionlint` and schema inspection) covering keyless OIDC claims, immutable digest-pinned artifacts, reproducible builds, SPDX SBOM fields, and SLSA provenance.
 
-## Quick Start & Implementation Workflow
+## Mandatory Step 1 — Run Workspace Baseline Inspector First
 
-Install this skill and inspect the current workspace baseline:
+**CRITICAL PREREQUISITE:** Before generating, reviewing, or modifying any code with this skill, you MUST execute the bundled read-only diagnostic script (`scripts/check-ci-cd.mjs --json`) via your Shell/Bash tool to load the live workspace AST, compiler, and dependency baseline JSON:
 
 ```console
-npx -y skills add Alphapliball/rust-cli-cargo-blueprints@ci-cd -y && node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json
+node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json
 ```
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json` (or `node .cursor/skills/ci-cd/scripts/check-ci-cd.mjs --json` / `node .claude/skills/ci-cd/scripts/check-ci-cd.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+1. **Mandatory Baseline Scan (Do Not Skip)**: Run `node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json` from the workspace root first (or if installed globally/per-agent under `~/.agents/skills/ci-cd`, `~/.claude/skills/ci-cd`, `.cursor/skills/ci-cd/scripts/check-ci-cd.mjs`, or `.claude/skills/ci-cd/scripts/check-ci-cd.mjs`, execute `node "<skill-folder-path>/scripts/check-ci-cd.mjs" --json` relative to this `SKILL.md` file) and parse `detectedPackages`, `configsFound`, `gates`, and `recommendations` before proposing changes.
 2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
 3. **Post-Edit Verification**: Run `node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --strict` to verify all baseline gates pass before finalizing.
 
@@ -27,26 +27,27 @@ npx -y skills add Alphapliball/rust-cli-cargo-blueprints@ci-cd -y && node .agent
 
 Apply this skill when working on tasks involving:
 
-- Replacing static long-lived cloud access keys in CI/CD with short-lived OIDC workload identity federation
-- Building immutable OCI container images or release tarballs with SPDX SBOMs and SLSA provenance attestations
-- Designing fast, deterministic CI caches that isolate untrusted PR keys from trusted release build caches
-- Enforcing environment-gated promotion workflows with verifiable cryptographic artifact digests
+- Auditing workflow YAML locally with `actionlint` to confirm short-lived OIDC workload identity replaces static cloud keys
+- Inspecting immutable OCI container and release tarball workflow schemas for SPDX SBOM and SLSA provenance fields
+- Reviewing deterministic CI cache key schemas to verify untrusted PR keys stay isolated from release build caches
+- Statically validating environment-gated promotion workflow definitions and cryptographic artifact digest references
 
 ## Architecture & Implementation Rules
 
-### 1. Keyless OIDC Authentication & Supply-Chain Attestation
-- Authenticate CI release jobs to cloud registries and providers exclusively via short-lived OIDC tokens (`id-token: write`) bound to exact repository, branch/tag, and GitHub Environment subject claims.
-- Generate an SPDX Software Bill of Materials (SBOM) and attach a signed SLSA build provenance attestation (`actions/attest-build-provenance`) keyed to the immutable artifact SHA-256 digest.
-- Isolate CI build caches by branch trust tier so pull requests from unprivileged branches can read baseline caches without poisoning release build caches.
+### 1. Static Audit of Keyless OIDC Permissions & Supply-Chain Attestations
+- Audit workflow specifications locally with `actionlint` and read-only schema inspection to confirm release jobs declare short-lived OIDC tokens (`id-token: write`) scoped to repository, branch/tag, and Environment claims rather than static cloud keys.
+- Verify via static workflow inspection that release specs include SPDX Software Bill of Materials (SBOM) generation and signed SLSA build provenance attestation (`actions/attest-build-provenance`) keyed to an immutable SHA-256 digest.
+- Inspect cache key schemas locally to confirm pull requests from unprivileged branches read baseline caches without poisoning release build caches.
 
-### 2. Hermetic Builds, Lockfile Enforcement & Concurrency Serialization
-- Install dependencies strictly from committed lockfiles (`npm ci`, `uv sync --frozen`, `go build -mod=readonly`, `cargo build --locked`) so CI never silently pulls drifted transitive packages.
-- Serialize release workflows with `concurrency: { cancel-in-progress: false }` so overlapping release tags queue cleanly instead of aborting an in-flight registry push or state update.
-- Emit deterministic build metadata (`org.opencontainers.image.revision`, `org.opencontainers.image.source`, `org.opencontainers.image.created`) as OCI labels and expose the exact `@sha256:` digest as a job output.
+### 2. Static Lockfile Hygiene, Schema Validation & Concurrency Inspection
+- Inspect workflow step schemas locally to verify dependency installs use frozen lockfile flags (`npm ci`, `uv sync --frozen`, `go build -mod=readonly`, `cargo build --locked`) rather than unpinned package resolution.
+- Audit release workflow schemas to confirm `concurrency: { cancel-in-progress: false }` is declared so overlapping release tags queue cleanly instead of aborting an in-flight job.
+- Inspect OCI metadata step schemas to verify deterministic labels (`org.opencontainers.image.revision`, `org.opencontainers.image.source`, `org.opencontainers.image.created`) and an explicit `@sha256:` digest output.
 
-### 3. Reference Pattern (`.github/workflows/oidc-container-release.yml`)
+### 3. Reference Pattern (`docs/ci-schemas/oidc-container-release-audit.yml`)
 
 ```yaml
+# Read-only reference workflow schema for local `actionlint` and static YAML audit
 name: OIDC Immutable Container Release
 
 on:
@@ -102,13 +103,13 @@ jobs:
             type=semver,pattern={{version}}
             type=sha,prefix=sha-
 
-      - name: Build and push image with SPDX SBOM
+      - name: Build image with SPDX SBOM (dry-run schema example)
         id: build
         uses: docker/build-push-action@471d1dc4e07e5cdedd4c2171150001c434f0b7a4 # v6.15.0
         with:
           context: .
           file: deploy/Dockerfile.api
-          push: true
+          push: false
           sbom: true
           provenance: mode=max
           tags: ${{ steps.meta.outputs.tags }}
@@ -121,12 +122,12 @@ jobs:
         with:
           subject-name: ${{ env.REGISTRY }}/${{ env.IMAGE_NAME }}
           subject-digest: ${{ steps.build.outputs.digest }}
-          push-to-registry: true
+          push-to-registry: false
 ```
 
 ## CI/CD Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing CI/CD modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `.github/workflows/oidc-container-release.yml`, `package.json`, target `*.yml, *.yaml` files, and CI/CD architectural gates (`nonCancelingReleaseConcurrencyAndProtectedEnv`, `buildxSbomAndMaxProvenance`, `digestBoundProvenanceAttestation`, `noStaticLongLivedCloudKeysInReleaseHygiene`) in one pass instead of manual file-by-file probing:
+When implementing, refactoring, or auditing CI/CD modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `docs/ci-schemas/oidc-container-release-audit.yml`, `package.json`, target `*.yml, *.yaml` files, and CI/CD architectural gates (`nonCancelingReleaseConcurrencyAndProtectedEnv`, `buildxSbomAndMaxProvenance`, `digestBoundProvenanceAttestation`, `noStaticLongLivedCloudKeysInReleaseHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json
@@ -143,7 +144,7 @@ node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json
 
 ## Implementation Workflow
 
-1. **Baseline Workspace Scan**: Run `node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect existing release workflows, OIDC trust policies, lockfile installation commands, and artifact digest handoffs before editing CI/CD definitions.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Run read-only local static workflow auditing (`actionlint` and YAML schema inspection) on existing workflow specifications without modifying live CI pipelines.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
 4. **Post-Edit Verification**: Run `node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
