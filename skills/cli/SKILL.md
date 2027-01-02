@@ -4,7 +4,7 @@ description: "Production developer CLI architecture enforcing strict stdout/stde
 license: MIT
 metadata:
   category: "Developer CLI & Shell"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # CLI

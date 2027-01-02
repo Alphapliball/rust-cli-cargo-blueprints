@@ -1,78 +1,46 @@
-# Ergonomic Command-Line Tools in Rust with Tokio & Cross-Target CI
+# Rust Cli Cargo Blueprints
 
-Ergonomic Command-Line Tools in Rust with Tokio & Cross-Target CI — production Agent Skills (rust, cli, tokio, rust-kit, ci-cd) with zero-dependency Node.js workspace baseline diagnostics.
+[![Skills Registry](https://img.shields.io/badge/Skills_Registry-Alphapliball%2Frust-cli-cargo-blueprints-0A66C2?logo=github)](https://skills.sh/Alphapliball/rust-cli-cargo-blueprints)
+[![Agent Skills Spec](https://img.shields.io/badge/Agent_Skills-v1.12-blue)](https://skills.sh/Alphapliball/rust-cli-cargo-blueprints)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](./LICENSE)
+[![Agents](https://img.shields.io/badge/Agents-Claude_Code_%7C_Cursor_%7C_Codex_%7C_Windsurf-6E56CF)](https://skills.sh/Alphapliball/rust-cli-cargo-blueprints)
 
-- **Repository**: `Alphapliball/rust-cli-cargo-blueprints`
-- **Skills**: 5 domain-native Agent Skills
-- **Stacks**: GitHub Actions OIDC / Immutable OCI Digests, SPDX SBOM & SLSA Attestations (1), Go Standard Library CLI (`flag`, `context`, JSON/Human Streams & Exit Codes) (1), Rust / Tokio Bounded MPSC, Semaphore Backpressure, CancellationToken & thiserror (1), Rust / Tokio Structured Concurrency (`JoinSet`, `Semaphore` & `CancellationToken`) (1), Rust 2021+ / Ownership Architecture, Validated Newtypes, Typed Errors & Checked Math (1)
-- **Diagnostic Runtime**: Node.js ESM built-ins only (`node:fs`, `node:path`) — zero external dependencies, zero network calls, zero subprocesses
-- **License**: [MIT](./LICENSE)
+Production-ready AI coding agent skills for **Rust Cli Cargo Blueprints** (`rust`, `cli`, `tokio`, `rust-kit`, `ci-cd`), featuring deterministic workspace baseline diagnostics, architecture boundary rules, and pre-release verification checklists.
 
 ## Quick Install
 
-Install the full skill pack with the Agent Skills CLI:
+Install any individual skill with the [`skills`](https://www.npmjs.com/package/skills) CLI:
+
+```bash
+npx skills add Alphapliball/rust-cli-cargo-blueprints@rust
+```
+
+Or install the complete repository pack:
 
 ```bash
 npx skills add Alphapliball/rust-cli-cargo-blueprints
-```
-
-List available skills or install specific skills selectively:
-
-```bash
-npx skills add Alphapliball/rust-cli-cargo-blueprints --list
-npx skills add Alphapliball/rust-cli-cargo-blueprints --skill rust
 npx skills add Alphapliball/rust-cli-cargo-blueprints --skill rust --skill cli
 ```
 
-## Skills Catalog
+## Included Skills (5)
 
-| # | Skill | Title | Category | Stack Profile | Diagnostic Script | Install Command |
-| ---: | :--- | :--- | :--- | :--- | :--- | :--- |
-| 1 | [`rust`](./skills/rust/SKILL.md) | Rust | Memory-Safe Systems Backend Languages | Rust 2021+ / Ownership Architecture, Validated Newtypes, Typed Errors & Checked Math | [`check-rust.mjs`](./skills/rust/scripts/check-rust.mjs) | `npx skills add Alphapliball/rust-cli-cargo-blueprints --skill rust` |
-| 2 | [`cli`](./skills/cli/SKILL.md) | CLI | Developer CLI & Shell | Go Standard Library CLI (`flag`, `context`, JSON/Human Streams & Exit Codes) | [`check-cli.mjs`](./skills/cli/scripts/check-cli.mjs) | `npx skills add Alphapliball/rust-cli-cargo-blueprints --skill cli` |
-| 3 | [`tokio`](./skills/tokio/SKILL.md) | Tokio | Rust Backend | Rust / Tokio Structured Concurrency (`JoinSet`, `Semaphore` & `CancellationToken`) | [`check-tokio.mjs`](./skills/tokio/scripts/check-tokio.mjs) | `npx skills add Alphapliball/rust-cli-cargo-blueprints --skill tokio` |
-| 4 | [`rust-kit`](./skills/rust-kit/SKILL.md) | Rust Kit | Systems & Async Rust | Rust / Tokio Bounded MPSC, Semaphore Backpressure, CancellationToken & thiserror | [`check-rust-kit.mjs`](./skills/rust-kit/scripts/check-rust-kit.mjs) | `npx skills add Alphapliball/rust-cli-cargo-blueprints --skill rust-kit` |
-| 5 | [`ci-cd`](./skills/ci-cd/SKILL.md) | CI/CD | CI/CD Automation | GitHub Actions OIDC / Immutable OCI Digests, SPDX SBOM & SLSA Attestations | [`check-ci-cd.mjs`](./skills/ci-cd/scripts/check-ci-cd.mjs) | `npx skills add Alphapliball/rust-cli-cargo-blueprints --skill ci-cd` |
+| # | Skill | Domain | Diagnostic Script | Install Command | Summary |
+| ---: | :--- | :--- | :--- | :--- | :--- |
+| 1 | **[`rust`](./skills/rust/SKILL.md)** | Memory-Safe Systems Backend Languages | [`check-rust.mjs`](./skills/rust/scripts/check-rust.mjs) | `npx skills add Alphapliball/rust-cli-cargo-blueprints@rust` | Production Rust backend engineering covering panic-free boundary parsing, validated newtype domain invariants, chec... |
+| 2 | **[`cli`](./skills/cli/SKILL.md)** | Developer CLI & Shell | [`check-cli.mjs`](./skills/cli/scripts/check-cli.mjs) | `npx skills add Alphapliball/rust-cli-cargo-blueprints@cli` | Production developer CLI architecture enforcing strict stdout/stderr separation, deterministic exit codes, `--json`... |
+| 3 | **[`tokio`](./skills/tokio/SKILL.md)** | Rust Backend | [`check-tokio.mjs`](./skills/tokio/scripts/check-tokio.mjs) | `npx skills add Alphapliball/rust-cli-cargo-blueprints@tokio` | Production Rust async backend architecture with Tokio covering `JoinSet` task ownership, `Semaphore` concurrency ba... |
+| 4 | **[`rust-kit`](./skills/rust-kit/SKILL.md)** | Systems & Async Rust | [`check-rust-kit.mjs`](./skills/rust-kit/scripts/check-rust-kit.mjs) | `npx skills add Alphapliball/rust-cli-cargo-blueprints@rust-kit` | Production async Rust service kit implementing backpressured `tokio::sync::mpsc` worker pools, `Semaphore` concurre... |
+| 5 | **[`ci-cd`](./skills/ci-cd/SKILL.md)** | CI/CD Automation | [`check-ci-cd.mjs`](./skills/ci-cd/scripts/check-ci-cd.mjs) | `npx skills add Alphapliball/rust-cli-cargo-blueprints@ci-cd` | Production CI/CD delivery architecture centered on keyless OIDC cloud federation, immutable digest-pinned artifacts... |
 
-## Skill Summaries & References
+## Workspace Diagnostics
 
-| Skill | Summary | References |
-| :--- | :--- | :--- |
-| [`rust`](./skills/rust/SKILL.md) | Production Rust backend engineering covering panic-free boundary parsing, validated newtype domain invariants, checked integer arithmetic, structured `Error` enums, and clippy lint hygiene. | [Architecture](./skills/rust/references/architecture-rules.md) · [Checklist](./skills/rust/references/verification-checklist.md) |
-| [`cli`](./skills/cli/SKILL.md) | Production developer CLI architecture enforcing strict stdout/stderr separation, deterministic exit codes, `--json` machine output, `NO_COLOR` compliance, signal cancellation, and composable subcommand ergonomics. | [Architecture](./skills/cli/references/architecture-rules.md) · [Checklist](./skills/cli/references/verification-checklist.md) |
-| [`tokio`](./skills/tokio/SKILL.md) | Production Rust async backend architecture with Tokio covering `JoinSet` task ownership, `Semaphore` concurrency backpressure, cancellation-safe `select!`, and graceful shutdown drains. | [Architecture](./skills/tokio/references/architecture-rules.md) · [Checklist](./skills/tokio/references/verification-checklist.md) |
-| [`rust-kit`](./skills/rust-kit/SKILL.md) | Production async Rust service kit implementing backpressured `tokio::sync::mpsc` worker pools, `Semaphore` concurrency limits, `CancellationToken` graceful drain, and panic-free `thiserror` domains. | [Architecture](./skills/rust-kit/references/architecture-rules.md) · [Checklist](./skills/rust-kit/references/verification-checklist.md) |
-| [`ci-cd`](./skills/ci-cd/SKILL.md) | Production CI/CD delivery architecture centered on keyless OIDC cloud federation, immutable digest-pinned artifacts, reproducible builds, SPDX SBOM generation, and cryptographically signed SLSA build provenance. | [Architecture](./skills/ci-cd/references/architecture-rules.md) · [Checklist](./skills/ci-cd/references/verification-checklist.md) |
-
-## Repository Layout
-
-Every skill lives under `skills/<slug>/` with five self-contained files:
-
-```text
-rust-cli-cargo-blueprints/
-├── README.md
-├── LICENSE
-├── .gitignore
-└── skills/
-    └── rust/
-        ├── SKILL.md
-        ├── package.json
-        ├── scripts/check-rust.mjs
-        └── references/
-            ├── architecture-rules.md
-            └── verification-checklist.md
-```
-
-## Local Verification
-
-Every diagnostic script runs directly with Node.js (zero `npm install` required) and supports `--json`, `--strict`, `--schema`, and `--cwd <dir>`:
+Each skill includes a read-only Node.js ESM workspace inspector under `skills/<slug>/scripts/check-<slug>.mjs` supporting `--json`, `--strict`, `--schema`, and `--cwd <dir>`:
 
 ```bash
-node --check skills/rust/scripts/check-rust.mjs
-node skills/rust/scripts/check-rust.mjs --json --cwd .
-node skills/rust/scripts/check-rust.mjs --schema --cwd .
+node skills/rust/scripts/check-rust.mjs --json
+node skills/rust/scripts/check-rust.mjs --schema
 ```
 
 ## License
 
-MIT — Copyright (c) Alpha Pliba. See [LICENSE](./LICENSE).
+MIT License — see [LICENSE](./LICENSE) for details.

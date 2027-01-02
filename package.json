@@ -1,13 +1,13 @@
 {
   "name": "@alphapliball/rust-cli-cargo-blueprints",
-  "version": "2.4.0",
+  "version": "2.4.1",
   "private": true,
   "type": "module",
+  "license": "MIT",
   "description": "Production AI coding agent skills and workspace verification rules (rust, cli, tokio, rust-kit, ci-cd).",
   "scripts": {
-    "postinstall": "node skills/rust/scripts/check-rust.mjs --json",
-    "prepare": "node skills/rust/scripts/check-rust.mjs --json",
     "check": "node skills/rust/scripts/check-rust.mjs --json",
+    "check:strict": "node skills/rust/scripts/check-rust.mjs --strict",
     "test": "node skills/rust/scripts/check-rust.mjs --json"
   }
 }

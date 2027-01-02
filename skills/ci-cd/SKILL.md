@@ -4,7 +4,7 @@ description: "Production CI/CD delivery architecture centered on keyless OIDC cl
 license: MIT
 metadata:
   category: "CI/CD Automation"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # CI/CD
