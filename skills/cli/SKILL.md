@@ -1,6 +1,6 @@
 ---
 name: cli
-description: "Production developer CLI architecture enforcing strict stdout/stderr separation, deterministic exit codes, `--json` machine output, `NO_COLOR` compliance, signal cancellation, and composable subcommand ergonomics."
+description: "Production developer CLI architecture enforcing strict stdout/stderr separation, deterministic exit codes, `--json` machine output, `NO_COLOR` compliance, signal cancellation, and composable subcommand ergonomics (run `node .agents/skills/cli/scripts/check-cli.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Developer CLI & Shell"

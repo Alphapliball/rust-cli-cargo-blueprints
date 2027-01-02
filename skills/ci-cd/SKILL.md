@@ -1,6 +1,6 @@
 ---
 name: ci-cd
-description: "Production CI/CD delivery architecture centered on keyless OIDC cloud federation, immutable digest-pinned artifacts, reproducible builds, SPDX SBOM generation, and cryptographically signed SLSA build provenance."
+description: "Production CI/CD delivery architecture centered on keyless OIDC cloud federation, immutable digest-pinned artifacts, reproducible builds, SPDX SBOM generation, and cryptographically signed SLSA build provenance (run `node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "CI/CD Automation"
