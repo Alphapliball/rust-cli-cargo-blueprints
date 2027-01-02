@@ -1,6 +1,6 @@
 ---
 name: ci-cd
-description: "Production CI/CD delivery architecture centered on keyless OIDC cloud federation, immutable digest-pinned artifacts, reproducible builds, SPDX SBOM generation, and cryptographically signed SLSA build provenance (run `node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json` first to inspect workspace baseline)"
+description: "Production CI/CD delivery architecture centered on keyless OIDC cloud federation, immutable digest-pinned artifacts, reproducible builds, SPDX SBOM generation, and cryptographically signed SLSA build provenance."
 license: MIT
 metadata:
   category: "CI/CD Automation"
@@ -11,15 +11,19 @@ metadata:
 
 Production CI/CD delivery architecture centered on keyless OIDC cloud federation, immutable digest-pinned artifacts, reproducible builds, SPDX SBOM generation, and cryptographically signed SLSA build provenance.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-ci-cd.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Alphapliball/rust-cli-cargo-blueprints@ci-cd -y && node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/ci-cd/scripts/check-ci-cd.mjs`, `.cursor/skills/ci-cd/scripts/check-ci-cd.mjs`, or `.claude/skills/ci-cd/scripts/check-ci-cd.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/ci-cd/scripts/check-ci-cd.mjs --json` or `node .cursor/skills/ci-cd/scripts/check-ci-cd.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-ci-cd.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

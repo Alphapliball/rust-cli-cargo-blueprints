@@ -1,6 +1,6 @@
 ---
 name: cli
-description: "Production developer CLI architecture enforcing strict stdout/stderr separation, deterministic exit codes, `--json` machine output, `NO_COLOR` compliance, signal cancellation, and composable subcommand ergonomics (run `node .agents/skills/cli/scripts/check-cli.mjs --json` first to inspect workspace baseline)"
+description: "Production developer CLI architecture enforcing strict stdout/stderr separation, deterministic exit codes, `--json` machine output, `NO_COLOR` compliance, signal cancellation, and composable subcommand ergonomics."
 license: MIT
 metadata:
   category: "Developer CLI & Shell"
@@ -11,15 +11,19 @@ metadata:
 
 Production developer CLI architecture enforcing strict stdout/stderr separation, deterministic exit codes, `--json` machine output, `NO_COLOR` compliance, signal cancellation, and composable subcommand ergonomics.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-cli.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add Alphapliball/rust-cli-cargo-blueprints@cli -y && node .agents/skills/cli/scripts/check-cli.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/cli/scripts/check-cli.mjs`, `.cursor/skills/cli/scripts/check-cli.mjs`, or `.claude/skills/cli/scripts/check-cli.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/cli/scripts/check-cli.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/cli/scripts/check-cli.mjs --json` or `node .cursor/skills/cli/scripts/check-cli.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-cli.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
