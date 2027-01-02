@@ -155,7 +155,7 @@ func run(ctx context.Context, args []string, stdout, stderr io.Writer) int {
 	}
 
 	if !report.OK {
-		fmt.Fprintln(stderr, "hint: export missing variables or supply them via your secrets manager")
+		fmt.Fprintln(stderr, "hint: export missing variables or supply them via your secret manager")
 		return exitCheckFailed
 	}
 	return exitOK
@@ -187,27 +187,27 @@ func main() {
 
 ## CLI Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing CLI modules, use the bundled read-only workspace inspector to inspect `go.mod`, `.golangci.yml`, `.golangci.yaml`, target `*.go` files, and CLI architectural gates (`pureRunFunctionWithInjectedStreams`, `deterministicExitCodesAndJsonFlag`, `signalNotifyContextAndTimeout`, `noPanicOnCliUserInputHygiene`) before modifying files:
+When implementing, refactoring, or auditing CLI modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `go.mod`, `.golangci.yml`, `.golangci.yaml`, target `*.go` files, and CLI architectural gates (`pureRunFunctionWithInjectedStreams`, `deterministicExitCodesAndJsonFlag`, `signalNotifyContextAndTimeout`, `noPanicOnCliUserInputHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/cli/scripts/check-cli.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/cli` or `.claude/skills/cli`, run the corresponding `scripts/check-cli.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/cli`, `.claude/skills/cli`, `.windsurf/skills/cli`, or `skills/cli`, replace `.agents/skills/cli` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`goCliModuleConfigReady`, `targetFilesFound`, `pureRunFunctionWithInjectedStreams`, `deterministicExitCodesAndJsonFlag`, `signalNotifyContextAndTimeout`, `noPanicOnCliUserInputHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`goCliModuleConfigReady`, `targetFilesFound`, `pureRunFunctionWithInjectedStreams`, `deterministicExitCodesAndJsonFlag`, `signalNotifyContextAndTimeout`, `noPanicOnCliUserInputHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `goCliModuleConfigReady`, `targetFilesFound`, `pureRunFunctionWithInjectedStreams`, `deterministicExitCodesAndJsonFlag`, `signalNotifyContextAndTimeout`, or `noPanicOnCliUserInputHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved CLI manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect CLI entrypoint flags, stdout/stderr writers, exit code map, signal handling, and non-TTY behavior before adding or changing commands. Run `node .agents/skills/cli/scripts/check-cli.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/cli/scripts/check-cli.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect CLI entrypoint flags, stdout/stderr writers, exit code map, signal handling, and non-TTY behavior before adding or changing commands.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/cli/scripts/check-cli.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/cli/scripts/check-cli.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

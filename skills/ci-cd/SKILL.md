@@ -37,7 +37,7 @@ Apply this skill when working on tasks involving:
 ## Architecture & Implementation Rules
 
 ### 1. Keyless OIDC Authentication & Supply-Chain Attestation
-- Authenticate CI release jobs to cloud registries and providers exclusively via short-lived OIDC tokens (`id-tokens: write`) bound to exact repository, branch/tag, and GitHub Environment subject claims.
+- Authenticate CI release jobs to cloud registries and providers exclusively via short-lived OIDC tokens (`id-token: write`) bound to exact repository, branch/tag, and GitHub Environment subject claims.
 - Generate an SPDX Software Bill of Materials (SBOM) and attach a signed SLSA build provenance attestation (`actions/attest-build-provenance`) keyed to the immutable artifact SHA-256 digest.
 - Isolate CI build caches by branch trust tier so pull requests from unprivileged branches can read baseline caches without poisoning release build caches.
 
@@ -75,7 +75,7 @@ jobs:
     permissions:
       contents: read
       packages: write
-      id-tokens: write
+      id-token: write
       attestations: write
     outputs:
       image_digest: ${{ steps.build.outputs.digest }}
@@ -88,12 +88,12 @@ jobs:
       - name: Set up Docker Buildx
         uses: docker/setup-buildx-action@b5ca514318bd6ebac0fb2aedd5d36ec1b5c232a2 # v3.10.0
 
-      - name: Authenticate to container registry via short-lived tokens
+      - name: Authenticate to container registry via short-lived token
         uses: docker/login-action@74a5d142397b4f367a81961eba4e8cd7edddf772 # v3.4.0
         with:
           registry: ${{ env.REGISTRY }}
           username: ${{ github.actor }}
-          passwords: ${{ secrets.GITHUB_TOKEN }}
+          password: ${{ secrets.GITHUB_TOKEN }}
 
       - name: Extract immutable OCI metadata
         id: meta
@@ -128,27 +128,27 @@ jobs:
 
 ## CI/CD Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing CI/CD modules, use the bundled read-only workspace inspector to inspect `.github/workflows/oidc-container-release.yml`, `package.json`, target `*.yml, *.yaml` files, and CI/CD architectural gates (`nonCancelingReleaseConcurrencyAndProtectedEnv`, `buildxSbomAndMaxProvenance`, `digestBoundProvenanceAttestation`, `noStaticLongLivedCloudKeysInReleaseHygiene`) before modifying files:
+When implementing, refactoring, or auditing CI/CD modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `.github/workflows/oidc-container-release.yml`, `package.json`, target `*.yml, *.yaml` files, and CI/CD architectural gates (`nonCancelingReleaseConcurrencyAndProtectedEnv`, `buildxSbomAndMaxProvenance`, `digestBoundProvenanceAttestation`, `noStaticLongLivedCloudKeysInReleaseHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/ci-cd` or `.claude/skills/ci-cd`, run the corresponding `scripts/check-ci-cd.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/ci-cd`, `.claude/skills/ci-cd`, `.windsurf/skills/ci-cd`, or `skills/ci-cd`, replace `.agents/skills/ci-cd` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`oidcContainerReleaseWorkflowReady`, `targetFilesFound`, `nonCancelingReleaseConcurrencyAndProtectedEnv`, `buildxSbomAndMaxProvenance`, `digestBoundProvenanceAttestation`, `noStaticLongLivedCloudKeysInReleaseHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`oidcContainerReleaseWorkflowReady`, `targetFilesFound`, `nonCancelingReleaseConcurrencyAndProtectedEnv`, `buildxSbomAndMaxProvenance`, `digestBoundProvenanceAttestation`, `noStaticLongLivedCloudKeysInReleaseHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `oidcContainerReleaseWorkflowReady`, `targetFilesFound`, `nonCancelingReleaseConcurrencyAndProtectedEnv`, `buildxSbomAndMaxProvenance`, `digestBoundProvenanceAttestation`, or `noStaticLongLivedCloudKeysInReleaseHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved CI/CD manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect existing release workflows, OIDC trust policies, lockfile installation commands, and artifact digest handoffs before editing CI/CD definitions. Run `node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect existing release workflows, OIDC trust policies, lockfile installation commands, and artifact digest handoffs before editing CI/CD definitions.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/ci-cd/scripts/check-ci-cd.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
